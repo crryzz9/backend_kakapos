@@ -1,6 +1,6 @@
 $kind: collection
 variables:
-  producteId: ""
+  producteId: 6ad87d2a1827627656fda0a0
 auth:
   - id: 487b0522-86a5-4e52-8fea-55ca99087d27
     type: bearer
