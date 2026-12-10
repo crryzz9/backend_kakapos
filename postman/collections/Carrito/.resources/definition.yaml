@@ -1,0 +1,9 @@
+$kind: collection
+variables:
+  producteId: ""
+auth:
+  - id: 487b0522-86a5-4e52-8fea-55ca99087d27
+    type: bearer
+    name: Bearer Token
+    credentials:
+      token: "{{accessToken}}"

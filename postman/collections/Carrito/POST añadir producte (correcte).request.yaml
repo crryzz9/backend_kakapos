@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/carrito"
+method: POST
+body:
+  type: json
+  content: '{ "producteId": "{{producteId}}", "quantitat": 1 }'
+order: 3000

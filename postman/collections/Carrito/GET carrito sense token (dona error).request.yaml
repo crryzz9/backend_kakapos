@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/carrito"
+method: GET
+auth:
+  type: noauth
+order: 8000
