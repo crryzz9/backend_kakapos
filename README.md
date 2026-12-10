@@ -163,6 +163,41 @@ Notas:
 * El servidor asigna `rol: client`. Los campos `rol`, `actiu` y `passwordHash` no se aceptan desde el cuerpo.
 * **Aviso:** estos endpoints todavía no tienen autenticación. Solo se deben usar en local y con datos ficticios.
 
+### Carrito (`/api/carrito`)
+
+Todas las rutas necesitan la cabecera `Authorization: Bearer <accessToken>` (se obtiene con `POST /api/usuaris/login`). Cada usuario solo ve y modifica su propio carrito, que se crea automáticamente la primera vez.
+
+| Método | URL | Descripción |
+|---|---|---|
+| GET | `/api/carrito` | Devuelve el carrito del usuario |
+| POST | `/api/carrito` | Añade unidades de un producto, comprobando el stock |
+| PUT | `/api/carrito/:producteId` | Cambia la cantidad (`{ "quantitat": 2 }`), comprobando el stock |
+| DELETE | `/api/carrito/:producteId` | Quita un producto del carrito |
+
+Ejemplo de cuerpo para `POST /api/carrito` (`quantitat` es opcional, por defecto 1):
+
+```json
+{
+  "producteId": "6ad87d2a1827627656fda0a0",
+  "quantitat": 1
+}
+```
+
+Las tres rutas responden con el carrito actualizado, como lista de líneas:
+
+```json
+{
+  "success": true,
+  "data": [{ "producte": { "_id": "…", "nom": "Gorra Kakapos x New Era", "preu": 34.95, "estoc": 25 }, "quantitat": 2 }]
+}
+```
+
+Notas:
+
+* Si el producto tiene `estoc: 0`, responde **409** `SENSE_ESTOC`.
+* Si la cantidad del carrito más la pedida supera el `estoc`, responde **409** `ESTOC_INSUFICIENT` con un mensaje como «Només queden 2 unitats de … i ja en tens 2 al carret».
+* Añadir al carrito no descuenta el stock: solo lo comprueba. El stock se descontará al hacer la compra.
+
 ## Filtros, ordenación y paginación
 
 Disponibles en `GET /api/categories` y `GET /api/usuaris`:
@@ -206,8 +241,9 @@ Todos los errores tienen el mismo formato:
 | 201 | Recurso creado |
 | 204 | Eliminación o baja, sin cuerpo |
 | 400 | ID o datos incorrectos |
+| 401 | Falta el token o no es válido |
 | 404 | Recurso inexistente |
-| 409 | Email o slug duplicado |
+| 409 | Email o slug duplicado, o stock insuficiente |
 | 422 | Error de validación |
 | 500 | Error inesperado |
 
