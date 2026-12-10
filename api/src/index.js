@@ -4,6 +4,7 @@ const connectDB = require('./config/db');
 const producteRoutes = require('./routes/producteRoutes');
 const usuariRoutes = require('./routes/usuariRoutes');
 const categoriaRoutes = require('./routes/categoriaRoutes');
+const carritoRoutes = require('./routes/carritoRoutes');
 const AppError = require('./utils/AppError');
 const errorHandler = require('./middleware/errorHandler');
 const cors = require('cors');
@@ -19,6 +20,7 @@ app.get('/', (req, res) => res.send('API Ecommerce en marxa 🚀'));
 app.use('/api/productes', producteRoutes);
 app.use('/api/usuaris', usuariRoutes);
 app.use('/api/categories', categoriaRoutes);
+app.use('/api/carrito', carritoRoutes);
 
 // Ruta que no existe
 app.use((req, res, next) => next(new AppError(404, 'NOT_FOUND', 'Ruta no trobada')));
